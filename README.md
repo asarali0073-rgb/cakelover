@@ -13,3 +13,5 @@ The admin is at `/admin`. This is a frontend demo. Any two non-empty values open
 Install temporary test tools with `npm install --prefix .cache/qa playwright`. With Microsoft Edge installed, build and start the app on port 3001 using `npm start -- -p 3001`, then run `node tests/browser.cjs`. Tests use isolated browser storage.
 
 Cake artwork shipped with the prototype is design inspiration. Replace it with your own cake photos through the admin.
+
+Run `node tests/mobile-order.cjs` to check the deployed storefront in an isolated mobile browser. This creates a local demo cake, uploads a photo, checks cart persistence and pricing, and validates the order review and WhatsApp message without sending it. Set `TEST_URL` to test another deployment.
