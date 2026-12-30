@@ -1,7 +1,9 @@
 import { categories, dateAfter } from "./data";
 import { defaultOccasions } from "./celebrations";
+import { demoCakes, demoTastes } from "./demo";
 export const initial = {
   version: 1,
+  demoVersion: 1,
   business: {
     brand: "Sweet Affairs",
     tagline: "Made with Love",
@@ -28,8 +30,8 @@ export const initial = {
     active: true,
     photo: "/" + i + ".webp",
   })),
-  tastes: [],
-  cakes: [],
+  tastes: demoTastes,
+  cakes: demoCakes,
   gallery: [],
   occasions: defaultOccasions,
 };
@@ -163,7 +165,7 @@ export function validConfig(data) {
         name(c.description) &&
         (c.rating == null ||
           (Number.isFinite(c.rating) && c.rating >= 0 && c.rating <= 5)) &&
-        photo(c.photo) &&
+        (photo(c.photo) || demoCakes.some(d => d.photo === c.photo)) &&
         data.groups.some((g) => g.name === c.category) &&
         data.tastes.some((t) => t.name === c.flavour) &&
         [c.available, c.bestSeller, c.seasonal].every(flag) &&

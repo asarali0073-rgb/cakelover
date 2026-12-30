@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { initial, validConfig, validCart } from "./config";
+import { demoCakes, demoTastes } from "./demo";
 
 export function useLocal(key, defaults, valid, notify) {
   const [state, set] = useState(defaults);
@@ -70,11 +71,24 @@ export function useStudio(toast) {
     toast,
   );
   // Existing v1 studios predate editable occasions. Keep an intentionally empty list.
-  const config = useMemo(
-    () =>
-      stored.occasions ? stored : { ...stored, occasions: initial.occasions },
-    [stored],
-  );
+  const config = useMemo(() => {
+    const next = { ...stored, occasions: stored.occasions ?? initial.occasions };
+    if (!stored.demoVersion) {
+      next.demoVersion = 1;
+      if (!stored.cakes.length) {
+        next.cakes = demoCakes;
+        next.tastes = [...stored.tastes, ...demoTastes.filter(t =>
+          !stored.tastes.some(existing => existing.name === t.name))];
+        next.groups = [...stored.groups, ...initial.groups.filter(g =>
+          demoCakes.some(c => c.category === g.name) &&
+          !stored.groups.some(existing => existing.name === g.name))];
+      }
+    }
+    return next;
+  }, [stored]);
+  useEffect(() => {
+    if (loaded && !stored.demoVersion) save(config);
+  }, [loaded, stored]);
   function update(patch, message = "Changes saved in this browser") {
     if (!save({ ...config, ...patch })) return false;
     toast(message);

@@ -56,7 +56,7 @@ function Backups() {
   function reset() {
     confirm(
       "Reset this browser?",
-      "This clears local products, images, flavours, preferences and cart, and restores the four original categories and six occasions.",
+        "This clears local products, images, flavours, preferences and cart, and restores two demo cakes, four categories and six occasions.",
       () => {
         if (update(initial, "Studio reset")) {
           setCart([]);
