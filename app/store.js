@@ -66,9 +66,9 @@ export function Brand() {
   return (
     <Link href="/" className="brand">
       <img
-        src="/wordmark.webp"
-        width="1100"
-        height="270"
+        src="/wordmark-transparent.webp"
+        width="2176"
+        height="720"
         alt="Sweet Affairs – Made with Love"
       />
     </Link>

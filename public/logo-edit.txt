@@ -1,0 +1,3 @@
+Created using built-in ImageGen from the existing wordmark.webp.
+Prompt
+Remove only the white background from this existing Sweet Affairs logo. Return a genuinely transparent PNG with alpha. Preserve the exact purple script lettering 'Sweet Affairs', italic tagline 'Made with love', berries, green leaves, colors, proportions and horizontal layout. Tight wide canvas fitting the entire logo with small safe margin. No new elements, no shadow or white halo, no checkerboard painted into the image.

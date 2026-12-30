@@ -11,7 +11,7 @@
   --wash: #fcf8f8;
   --gradient: linear-gradient(120deg, #573481, #73499e);
   scroll-behavior: smooth;
-  scroll-padding-top: clamp(80px, 8vw, 135px);
+  scroll-padding-top: 88px;
 }
 body {
   background: #fff;
@@ -162,10 +162,10 @@ header {
   z-index: 5;
   background: var(--wash);
   padding: 0 3%;
-  height: clamp(80px, 8vw, 135px);
+  height: 88px;
   gap: 1vw;
   font-weight: 600;
-  font-size: clamp(13px, 1.06vw, 19px);
+  font-size: clamp(13px, 1vw, 16px);
 }
 header.raised {
   background: #fffc;
@@ -174,12 +174,15 @@ header.raised {
 }
 .brand {
   display: block;
-  width: min(24vw, 410px);
-  mix-blend-mode: multiply;
+  width: min(20vw, 270px);
 }
 .brand img {
   width: 100%;
   height: auto;
+}
+header .brand img {
+  max-height: 68px;
+  object-fit: contain;
 }
 nav {
   width: 46%;
@@ -212,7 +215,7 @@ header button {
   padding: 0;
 }
 header button svg {
-  width: clamp(20px, 1.9vw, 34px);
+  width: 24px;
   height: auto;
 }
 header .btn {
@@ -885,7 +888,7 @@ body:has(dialog[open]) {
   }
   header {
     gap: 2.5vw;
-    height: 76px;
+    height: 68px;
   }
   header .brand {
     margin-right: auto;
@@ -901,7 +904,7 @@ body:has(dialog[open]) {
     max-width: 36vw;
   }
   :root {
-    scroll-padding-top: 76px;
+    scroll-padding-top: 68px;
   }
   .art {
     width: 62%;
