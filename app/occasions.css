@@ -1,0 +1,507 @@
+#occasions {
+  background:
+    radial-gradient(ellipse at center, #e9dbf4, transparent 70%),
+    linear-gradient(120deg, #faf6fb, #f6effa 58%, #fff9f7);
+  text-align: center;
+  padding: clamp(28px, 3.2vw, 60px) 0;
+  overflow: clip;
+}
+#occasions h2 {
+  font-size: clamp(30px, 3vw, 52px);
+  letter-spacing: -0.025em;
+}
+#occasions p {
+  margin: 0.7em auto 1.3em;
+  color: #574862;
+  max-width: 660px;
+  text-wrap: balance;
+}
+.occasionChoices {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.occasionChoices button {
+  border: 1px solid #d5c3e4;
+  background: #ffffffbc;
+  border-radius: 40px;
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 600;
+  padding: 0.62em 1.5em;
+}
+.occasionChoices button:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple);
+}
+.occasionChoices button[aria-pressed="true"],
+.occasionArrow:hover {
+  color: white;
+  background: var(--gradient);
+  border-color: var(--purple);
+  box-shadow: 0 6px 16px #49306f28;
+}
+.occasionStage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  max-width: 1350px;
+  margin: clamp(22px, 2vw, 34px) auto 0;
+  touch-action: pan-y pinch-zoom;
+}
+.photoDeck {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+  isolation: isolate;
+}
+.ideaPhoto {
+  width: 28%;
+  aspect-ratio: 1.11;
+  grid-area: 1/1;
+  display: block;
+  padding: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: none;
+  box-shadow: 0 16px 32px -14px #43215755;
+  border: 5px solid white;
+  position: relative;
+  transform-origin: center;
+  background: var(--light);
+}
+.ideaPhoto:disabled {
+  cursor: default;
+}
+.ideaPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s;
+  user-select: none;
+}
+.ideaPhoto:not(:disabled):hover img {
+  scale: 1.06;
+}
+.ideaPhoto span {
+  animation: enter 0.4s both;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 23% 0 5%;
+  background: linear-gradient(transparent, #21122cbf);
+  color: #fff;
+  font:
+    600 clamp(20px, 1.9vw, 34px) Georgia,
+    serif;
+  text-shadow: 0 2px 5px #21122c52;
+}
+.occasionArrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  left: 0;
+  padding: 0;
+  border-radius: 50%;
+  width: 46px;
+  aspect-ratio: 1;
+  background: white;
+  box-shadow: 0 4px 16px #49306f28;
+  border: 1px solid var(--line);
+}
+.occasionArrow:last-child {
+  left: auto;
+  right: 0;
+}
+.occasionAction {
+  padding-top: 14px;
+}
+.occasionStage:has(.ideaPhoto:only-child) .occasionArrow {
+  display: none;
+}
+.occasionChoices button,
+.ideaPhoto span,
+.occasionAction,
+.occasionBook {
+  overflow-wrap: anywhere;
+}
+.occasionChoices button {
+  min-width: 0;
+}
+.ideaPhoto span {
+  max-height: 100%;
+  padding-inline: 6px;
+  line-height: 1.1;
+}
+.occasionLinks,
+.occasionTerms,
+.designThumbs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.occasionLinks {
+  justify-content: center;
+}
+.occasionAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--purple);
+  font-weight: 600;
+  margin-top: 20px;
+}
+.occasionAll:hover {
+  text-decoration: underline;
+}
+.occasionBook {
+  background: linear-gradient(#faf5fd, #fff 530px);
+  min-height: 70vh;
+  padding: 0 0 clamp(36px, 5vw, 80px);
+}
+.occasionBook .wrap {
+  max-width: 1260px;
+}
+.occasionIntro,
+.occasionInvite {
+  text-align: center;
+  padding: clamp(32px, 3.2vw, 56px) 0;
+}
+.occasionIntro h1,
+.occasionInfo h1 {
+  font-size: clamp(36px, 4vw, 62px);
+  letter-spacing: -0.028em;
+}
+.occasionIntro p,
+.occasionInvite p {
+  margin: 0.8em auto 0;
+  color: #605368;
+  max-width: 54ch;
+}
+.occasionIntro .ornament {
+  margin: 0 auto 14px;
+}
+.occasionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 34px);
+}
+.occasionTile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eadff0;
+  background: white;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px #62377f0c;
+}
+.occasionTile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px #62377f20;
+}
+.occasionCover {
+  position: relative;
+  overflow: hidden;
+  background: var(--light);
+}
+.occasionCover img {
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.6s;
+}
+.occasionCover span {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #fffffff2;
+  padding: 6px 12px;
+  color: var(--dark);
+  font-size: 13px;
+  border-radius: 20px;
+}
+.occasionTile:hover img {
+  transform: scale(1.045);
+}
+.occasionTileBody {
+  padding: clamp(18px, 1.7vw, 28px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.occasionTileBody h2,
+.occasionInfo h2 {
+  text-align: left;
+  color: var(--dark);
+  font-size: clamp(25px, 2vw, 32px);
+}
+.occasionTileBody p {
+  margin: 10px 0 20px;
+  color: #605368;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.occasionTileBody > div {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #eee6f6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #655770;
+}
+.occasionTileBody strong {
+  color: var(--purple);
+}
+.occasionInvite {
+  margin-top: 42px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #f3ecfa, #fff6f6);
+  padding-inline: 18px;
+}
+.occasionInvite .btn {
+  margin-top: 24px;
+}
+.occasionSpread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  margin-top: 26px;
+}
+.occasionMain {
+  height: auto;
+  aspect-ratio: auto;
+  max-height: min(75vh, 720px);
+  object-fit: contain;
+  background: #f2ebf5;
+  box-shadow: 0 12px 35px #55357612;
+  border-radius: 20px;
+  animation: enter 0.3s;
+}
+.designThumbs {
+  margin-top: 20px;
+}
+.designThumbs button {
+  width: clamp(62px, 6vw, 90px);
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+}
+.designThumbs button[aria-pressed="true"] {
+  border-color: var(--purple);
+}
+.designThumbs img {
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+.occasionInfo h1 {
+  color: var(--dark);
+}
+.occasionInfo p,
+.occasionDetail figcaption {
+  line-height: 1.7;
+  color: #594d60;
+  white-space: pre-line;
+}
+.occasionDetail figcaption {
+  padding: 16px 2px;
+}
+.occasionInfo h2 {
+  font-size: 24px;
+}
+.occasionInfo h2 + p {
+  margin-top: 8px;
+}
+.occasionTerms {
+  padding: 20px 0;
+  margin: 24px auto;
+  border-block: 1px solid var(--line);
+  gap: 12px 28px;
+  color: var(--dark);
+}
+.occasionTerms strong,
+.occasionInfo .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.occasionInfo .btn {
+  margin-top: 10px;
+}
+.occasionInfo small {
+  display: block;
+  color: #685f73;
+  max-width: 52ch;
+  margin-top: 15px;
+}
+.occasionRelated h2 {
+  margin: 48px 0 20px;
+}
+@media (max-width: 990px) {
+  .occasionGrid,
+  .occasionRelated .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .occasionGrid,
+  .occasionSpread,
+  .occasionRelated .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .occasionSpread {
+    gap: 10px;
+  }
+  .occasionLinks a {
+    padding: 0.75em 1em;
+    font-size: 14px;
+  }
+}
+.occasionAction p {
+  animation: enter 0.36s;
+}
+.occasionAction a {
+  gap: 12px;
+}
+.occasionAction svg {
+  transition: transform 0.3s;
+}
+.occasionAction a:hover svg {
+  transform: translateX(4px);
+}
+@media (max-width: 960px) {
+  .ideaPhoto {
+    width: 38%;
+  }
+  .occasionChoices button {
+    padding: 0.65em 1.1em;
+  }
+}
+@media (max-width: 720px) {
+  .occasionChoices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: auto;
+    max-width: 455px;
+    gap: 7px;
+  }
+  .occasionChoices button {
+    font-size: clamp(12px, 3.3vw, 15px);
+    padding: 10px 2px;
+  }
+  #occasions p {
+    font-size: 15px;
+  }
+  .ideaPhoto {
+    width: 68%;
+    max-width: 320px;
+    aspect-ratio: 1.02;
+    border-width: 4px;
+  }
+  .occasionArrow {
+    width: 38px;
+  }
+  .ideaPhoto span {
+    font-size: 23px;
+  }
+  .occasionAction p {
+    min-height: 3em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #occasions .ideaPhoto[data-active="false"] {
+    visibility: hidden;
+  }
+  #occasions .ideaPhoto img {
+    scale: 1;
+  }
+}
+.bakerStory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  margin: clamp(34px, 5vw, 78px) auto;
+  max-width: 1180px;
+}
+.bakerStory img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 16px 42px #462b711a;
+}
+.bakerStory h2 {
+  text-align: left;
+  text-wrap: balance;
+  font-size: clamp(28px, 3vw, 48px);
+  color: var(--dark);
+}
+.bakerStory p {
+  line-height: 1.8;
+  margin: 1em 0 1.6em;
+  max-width: 54ch;
+}
+aside:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 55%;
+  border-radius: 0 11px 11px 0;
+  background: url(/design.webp) 51% 48% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+  pointer-events: none;
+}
+.designNote {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px;
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 12px;
+  font-size: 15px;
+}
+.designNote img {
+  width: 28%;
+  border-radius: 8px;
+  max-width: 120px;
+}
+.receipt img.inspiration {
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+.category {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .bakerStory {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bakerStory h2,
+  .bakerStory {
+    text-align: center;
+  }
+  .bakerStory p {
+    margin: 1em auto;
+  }
+  .designNote {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,511 @@
+.studio,
+.gate {
+  min-height: 100dvh;
+  background: #f8f6fb;
+}
+.studio {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  font-size: 15px;
+}
+.studioNav {
+  height: 100dvh;
+  background: white;
+  border-right: 1px solid #e7def0;
+  position: sticky;
+  top: 0;
+  overflow: auto;
+  z-index: 4;
+  padding: 28px 18px;
+  animation: slide 0.25s;
+}
+.studioNav .brand,
+.gate .brand {
+  width: 100%;
+  max-width: 225px;
+}
+.routes {
+  margin-top: 38px;
+  display: grid;
+  gap: 5px;
+}
+.routes a,
+.routes button,
+.quick a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #61586b;
+  font-weight: 600;
+}
+.studio svg,
+.gate svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.routes a:hover,
+.routes button:hover,
+.quick a:hover {
+  background: var(--light);
+  color: var(--purple);
+}
+.routes a[aria-current],
+.quick .btn,
+.quick .btn:hover {
+  background: var(--gradient);
+  color: white;
+  box-shadow: 0 5px 15px #61359224;
+}
+.routes hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+.toggle {
+  display: none;
+}
+.workspace {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.25vw, 64px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspaceBody {
+  animation: enter 0.35s;
+}
+.heading,
+.record,
+.tools,
+.check,
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heading,
+.record {
+  justify-content: space-between;
+}
+.heading.top {
+  margin-bottom: 30px;
+}
+.studio h1,
+.gate h1 {
+  font-size: clamp(30px, 3vw, 44px);
+  color: var(--dark);
+}
+.studio h2 {
+  font-size: 24px;
+  text-align: left;
+  margin: 0 0 14px;
+}
+.studio h3 {
+  font-size: 21px;
+  margin-top: 14px;
+}
+.studio p,
+.studio small,
+.gate p {
+  color: #685f73;
+  line-height: 1.55;
+  margin: 0.45em 0 1em;
+}
+.studio small {
+  display: block;
+  font-size: 13px;
+}
+.local,
+.badge {
+  background: #eee6fb;
+  color: var(--dark);
+  padding: 6px 11px;
+  border-radius: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+}
+.badge {
+  background: #ffefec;
+  color: #953e2e;
+  font-size: 12px;
+}
+.badge.on {
+  background: #e7f7ef;
+  color: #22644b;
+}
+.stats,
+.adminPair,
+.trio,
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 24px);
+}
+.stats {
+  margin-bottom: 24px;
+}
+.stats a,
+.studio .panel {
+  background: white;
+  box-shadow: 0 6px 24px #4d236008;
+  border: 1px solid #e6def0;
+  border-radius: 18px;
+  min-width: 0;
+}
+.stats a {
+  animation: enter 0.35s both;
+  display: grid;
+  gap: 6px;
+  padding: clamp(14px, 1.5vw, 26px);
+  color: #62556e;
+  font-weight: 500;
+}
+.stats a:hover {
+  box-shadow: 0 9px 24px #61359220;
+}
+.stats svg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  background: #f0e9fa;
+  color: var(--purple);
+  border-radius: 13px;
+}
+.stats b {
+  font-size: 32px;
+  color: #30203e;
+}
+.adminPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.studio .panel {
+  padding: clamp(18px, 2vw, 32px);
+}
+.studio .prices,
+.studio .adminPair > * {
+  min-width: 0;
+}
+.studio .panel form {
+  margin-top: 14px;
+}
+.studio .adminPair:has(> section.panel + section.panel) {
+  align-items: stretch;
+}
+.studio .adminPair:has(> section.panel + section.panel) {
+  margin-bottom: 24px;
+}
+.studio .adminPair:has(> section.panel + section.panel) > section.panel {
+  margin-bottom: 0;
+}
+.quick,
+.tools,
+.studio .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.studio .btn {
+  gap: 6px;
+}
+.studio progress {
+  width: 100%;
+  display: block;
+  accent-color: var(--purple);
+  margin: 14px 0;
+}
+.studio .panel a:not(.btn),
+.tools button,
+.record button {
+  color: var(--purple);
+  font-weight: 600;
+}
+.studio .name {
+  font-weight: 700;
+  text-align: left;
+  padding: 0;
+}
+.tableWrap {
+  overflow: auto;
+}
+.studio table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.studio th,
+.studio td {
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid #f0ebf4;
+  min-width: 75px;
+  overflow-wrap: normal;
+}
+.studio th {
+  background: var(--light);
+  color: var(--dark);
+}
+.studio tr {
+  transition: background 0.2s;
+}
+.studio tr:hover {
+  background: #faf8fd;
+}
+.studio .thumb {
+  width: 56px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.25s;
+}
+.studio .thumb:hover {
+  transform: scale(1.12);
+}
+.occasionRecord {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(88px, 9vw, 125px) minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid #efe9f4;
+}
+.occasionRecord > img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1.25;
+  border-radius: 14px;
+}
+.occasionRecord strong {
+  font-size: 18px;
+  color: var(--dark);
+}
+.occasionRecord small {
+  margin: 5px 0;
+}
+.occasionRecord a {
+  font-size: 14px;
+}
+.occasionAdmin > .heading {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.occasionAdmin h2,
+.occasionAdmin p,
+.occasionEditor h2 {
+  margin-bottom: 0;
+}
+.occasionRecord .tools .outline {
+  padding: 8px 12px;
+  gap: 6px;
+}
+.occasionRecord .tools button:hover {
+  background: var(--light);
+  color: var(--dark);
+}
+.occasionRecord .tools button {
+  min-height: 36px;
+  min-width: 34px;
+  border-radius: 8px;
+}
+.occasionEditor .outline {
+  gap: 10px;
+}
+.designEditor {
+  padding: 16px;
+  background: #faf7fd;
+  border: 1px solid #ebdff6;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+.designEditor .heading {
+  margin-bottom: 12px;
+}
+.designEditor .preview {
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.cakeChecks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+}
+@media (max-width: 1050px) {
+  .occasionRecord {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .occasionRecord .tools {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .occasionRecord {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .occasionRecord .tools {
+    justify-content: space-between;
+  }
+  .occasionRecord > img {
+    aspect-ratio: 1;
+  }
+  .designEditor {
+    padding: 12px;
+  }
+}
+.studio .stack,
+.gate {
+  display: grid;
+  gap: 16px;
+}
+.studio .stack {
+  align-content: start;
+}
+.studio .check {
+  display: flex;
+  cursor: pointer;
+  gap: 8px;
+}
+.studio .check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--purple);
+}
+.record,
+.availability {
+  padding: 15px 0;
+  border-bottom: 1px solid #ece7f2;
+  flex-wrap: wrap;
+}
+.record > div,
+.availability > div {
+  flex: 1;
+  min-width: 95px;
+}
+.availability > div strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.availability label {
+  max-width: 140px;
+}
+.prices fieldset {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: #faf8fd;
+  padding: 16px;
+  margin: 16px 0;
+}
+.studio .filters {
+  flex-wrap: wrap;
+}
+.studio .filters > * {
+  flex: 1;
+  min-width: min(140px, 100%);
+}
+.gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+}
+.gate {
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at top left, #e3d4f4, transparent 65%), #f9f6fb;
+}
+.gate .login {
+  width: 100%;
+  padding: clamp(24px, 4vw, 48px);
+  gap: 20px;
+}
+.secret {
+  position: relative;
+}
+.secret input {
+  padding-right: 48px;
+}
+.secret button {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+}
+@media (max-width: 1120px) {
+  .studio {
+    grid-template-columns: 206px minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(123px, 1fr));
+  }
+  .prices fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio .pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .studio {
+    display: block;
+  }
+  .studioNav {
+    height: auto;
+    max-height: 90dvh;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .studioNav .brand {
+    max-width: 180px;
+  }
+  .routes {
+    display: none;
+    margin-top: 14px;
+  }
+  .routes.shown {
+    display: grid;
+    animation: enter 0.2s;
+  }
+  .toggle {
+    display: block;
+  }
+}
+@media (max-width: 680px) {
+  .adminPair,
+  .trio {
+    grid-template-columns: 1fr;
+  }
+  .studio .heading {
+    flex-wrap: wrap;
+  }
+  .studio h2 {
+    font-size: 21px;
+  }
+  .studio .btn {
+    font-size: 14px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats a:last-child {
+    grid-column: 1/-1;
+  }
+  .studio .tools {
+    gap: 4px;
+  }
+  .studio .prices fieldset {
+    padding: 10px;
+    gap: 8px;
+  }
+  .workspace {
+    padding: 18px 12px;
+  }
+}

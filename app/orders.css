@@ -1,0 +1,190 @@
+.wordmark {
+  color: var(--dark);
+  font:
+    bold 1.6em Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.wordmark small {
+  display: block;
+  font:
+    italic 0.65em Georgia,
+    serif;
+}
+.showcase {
+  padding: 34px 0;
+}
+.showcase h2 {
+  margin-bottom: 24px;
+}
+figure {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+figure img {
+  aspect-ratio: 1.3;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 14px;
+}
+figcaption {
+  padding: 10px 0;
+}
+.order {
+  max-width: 1140px;
+}
+.orderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+.orderGrid:has(form[hidden]) {
+  display: block;
+  max-width: 680px;
+  margin: auto;
+}
+.order .receipt {
+  background: var(--light);
+  position: sticky;
+  top: 140px;
+  max-height: calc(100dvh - 170px);
+  overflow: auto;
+}
+.order .receipt .btn,
+.order .receipt button {
+  margin: 8px 10px 0 0;
+}
+.orderGrid:has(form[hidden]) .receipt {
+  max-height: none;
+  position: static;
+}
+.deliveryFields,
+.choice {
+  display: grid;
+  gap: 12px;
+  animation: enter 0.35s;
+}
+.choice {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.choice legend {
+  font:
+    bold 22px Georgia,
+    serif;
+  color: var(--dark);
+  margin: 10px 0;
+}
+.choice label {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 12px;
+  cursor: pointer;
+  transition: 0.25s;
+  justify-items: center;
+  text-align: center;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.choice label:has(:checked) {
+  background: #f5eefe;
+  border-color: var(--purple);
+  box-shadow: 0 3px 10px #49306f16;
+  transform: translateY(-2px);
+}
+.choice label:has(:focus-visible) {
+  outline: 3px solid var(--purple);
+}
+[role="alert"] {
+  font-size: 14px;
+  color: #9b2727;
+}
+.basket {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: start;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.basket img {
+  border-radius: 10px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.basket strong {
+  animation: enter 0.25s;
+  display: block;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 12px 0;
+}
+.stepper button {
+  background: var(--light);
+  border-radius: 50%;
+  padding: 8px;
+}
+.stepper svg {
+  width: 18px;
+  height: 18px;
+}
+.details,
+.receipt {
+  animation: enter 0.4s;
+}
+.toast {
+  max-width: min(90vw, 440px);
+}
+@media (max-width: 820px) {
+  .orderGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .order .receipt {
+    position: static;
+    max-height: none;
+  }
+  .basket {
+    grid-template-columns: 50px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .chat {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+.inspiration {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.order .receipt .summary {
+  line-height: 1.85;
+}
+.order .panel h3 {
+  margin: 6px 0;
+}
+.order form label {
+  min-width: 0;
+}
+.order form .preview {
+  border-radius: 12px;
+}
+.order input:focus,
+.order textarea:focus {
+  background: #fdfbff;
+}
