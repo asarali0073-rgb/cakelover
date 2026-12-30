@@ -2,6 +2,8 @@
   box-sizing: border-box;
 }
 :root {
+  color-scheme: only light;
+  background: #fff;
   --purple: #68439b;
   --dark: #49306f;
   --light: #f7f3fa;
@@ -12,6 +14,7 @@
   scroll-padding-top: clamp(80px, 8vw, 135px);
 }
 body {
+  background: #fff;
   margin: 0;
   color: #24202a;
   font:
@@ -311,6 +314,15 @@ em {
   animation-delay: 0.1s;
   margin: 1.6vw 0 1.9vw;
   line-height: 1.6;
+}
+.copy .introLabel {
+  display: block;
+  color: var(--purple);
+  font-size: clamp(11px, .85vw, 14px);
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 .actions {
   gap: 1.8vw;

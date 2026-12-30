@@ -76,9 +76,8 @@ export function Brand() {
 }
 function Navigation() {
   const path = usePathname();
-  const { section } = useStore();
   const current =
-    path.startsWith("/occasions/") || (path === "/" && section)
+    path.startsWith("/occasions/")
       ? "/occasions"
       : path;
   return links.map(([title, href]) => {

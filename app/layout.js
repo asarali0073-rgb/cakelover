@@ -2,6 +2,10 @@ import "./style.css";
 import "./orders.css";
 import "./occasions.css";
 import Store from "./store";
+export const viewport = {
+  colorScheme: "light",
+  themeColor: "#fcf8f8",
+};
 export const metadata = {
   title: "Sweet Affairs | Made with Love",
   icons: { icon: "/favicon.ico" },

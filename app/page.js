@@ -65,14 +65,15 @@ function Hero() {
         <i />
       </div>
       <div className="copy">
+        <span className="introLabel">Sweet Affairs · Handmade to order</span>
         <h1>
           Every Cake
           <br />
           Tells a <em>Sweet Story</em>
         </h1>
         <p>
-          I bake and decorate every cake by hand, <br />
-          from the first layer to the final swirl.
+          Thoughtfully designed, freshly baked and finished by hand.
+          Choose a cake you love or create something personal for your celebration.
         </p>
         <div className="actions">
           <Button href={groups.length ? "/#collection" : "/cakes"}>
@@ -228,10 +229,11 @@ export default function Home() {
               <div>
                 <h2>From My Kitchen to Your Celebration</h2>
                 <p>
-                  I’m cakelover, the baker behind {business.brand}. Tell me who
-                  the cake is for, what they love and how many people you’re
-                  celebrating with. I’ll help you choose the size, flavour and
-                  finishing touches.
+                  Welcome to {business.brand}, my independent cake studio.
+                  I personally bake and decorate every order, working with you
+                  to choose the flavour, size and details that make it yours.
+                  From a small family gathering to a milestone celebration,
+                  your cake starts with a conversation.
                 </p>
                 <Button href="/custom-cake">Plan a cake with me</Button>
               </div>
